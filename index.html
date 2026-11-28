@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trending Now: Bags | VELUNE</title>
+<meta name="description" content="Velune's most-wanted bags: the Velune Bucket, the Luna Crescent, the Mira Vanity and the Sol Shoulder Bag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#e8b4b0; --blush-lt:#f3d6d3; --page:#fbf3f2;
+  --ink:#141114; --soft:#6b5557; --line:#e2cfcd; --gold:#b8914f;
+  --m:clamp(16px,1.9vw,28px);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:Jost,"Futura",system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* announcement + header */
+.promo{background:var(--ink);color:#fff;text-align:center;font-size:14px;font-weight:500;padding:9px 40px;position:relative}
+.promo button{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#fff;font-size:20px;line-height:1}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+.bar{height:58px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--m)}
+.left,.right{display:flex;align-items:center;gap:26px}
+.right{justify-content:flex-end;gap:20px}
+.left a{font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.left a:hover,.right a:hover{opacity:.7}
+.logo{font-size:26px;font-weight:500;letter-spacing:.32em;padding-left:.32em}
+.ico{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.5}
+.cart{position:relative}
+.cart b{position:absolute;top:-6px;right:-9px;background:var(--blush);color:var(--ink);font-size:11px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;font-weight:600}
+
+/* page head */
+.crumbs{padding:14px var(--m) 0;font-size:14px;color:var(--soft)}
+.crumbs a:hover{color:var(--ink)}
+.crumbs span{margin:0 8px}
+.crumbs strong{color:var(--ink);font-weight:500}
+h1{font-size:clamp(28px,2.6vw,36px);font-weight:500;margin:14px var(--m) 6px;line-height:1.15}
+.intro{margin:0 var(--m) 18px;color:var(--soft);max-width:80ch}
+
+/* toolbar */
+.tools{position:sticky;top:58px;z-index:10;background:var(--page);border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--m);font-size:14px}
+.tools label{color:var(--soft);text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.tools select{border:0;background:transparent;font-weight:500;padding:4px 2px;cursor:pointer}
+.count{color:var(--soft);font-style:italic}
+.view{display:flex;gap:14px;align-items:center}
+.view span{color:var(--soft);text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.view button{color:var(--soft)} .view button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:28px 4px;padding:4px var(--m) 60px}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tile{position:relative;width:100%;aspect-ratio:3/4;background:var(--blush);overflow:hidden;display:grid;place-items:center}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.tile img.alt{opacity:0;transition:opacity .4s}
+.card:hover .tile img.alt{opacity:1}
+@media (hover:none){.tile img.alt{display:none}}
+.open{position:absolute;inset:0;z-index:0;cursor:zoom-in}
+.heart{position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;z-index:1}
+.heart svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.5;transition:fill .2s}
+.heart[aria-pressed="true"] svg{fill:var(--ink)}
+.add{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;background:var(--ink);color:#fff;padding:12px;font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.card:hover .add,.add:focus-visible{opacity:1;transform:none}
+.sw{display:flex;gap:8px;margin:14px 0 8px}
+.sw button{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.25);box-shadow:inset 0 0 0 2px var(--page)}
+.sw button[aria-pressed="true"]{outline:1px solid var(--ink);outline-offset:2px}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);padding:1px 6px;margin-bottom:6px}
+.name{font-size:15px;margin:0 0 6px;font-weight:400}
+.price{display:flex;gap:8px;align-items:center;font-size:15px}
+.price s{color:var(--soft)}
+.price b{background:var(--ink);color:#fff;padding:2px 6px;font-weight:600}
+.price small{font-size:11px;font-weight:500;margin-left:4px}
+
+/* campaign tiles */
+.feature{grid-column:span 2;position:relative;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden;min-height:100%}
+.feature.alt{background:#5c1626}
+.feature .txt{position:absolute;inset:auto 0 10%;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1}
+.feature h2{margin:0;font-size:clamp(24px,2.4vw,36px);font-weight:500;letter-spacing:.04em}
+.feature a{font-size:15px;border-bottom:1px solid #fff;padding-bottom:1px}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(20,17,20,.6));pointer-events:none}
+.feature .txt{z-index:2}
+.feature button{color:#fff;font-size:15px;border-bottom:1px solid #fff;padding-bottom:1px}
+.sw span{font-size:13px;color:var(--soft);margin-left:4px;align-self:center}
+/* sheet viewer */
+#sheet{border:0;padding:0;max-width:min(1200px,94vw);width:100%;background:var(--page)}
+#sheet::backdrop{background:rgba(20,17,20,.7)}
+#sheet img{display:block;width:100%;height:auto;background:var(--blush)}
+#sheet .bar2{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px}
+#sheet h2{margin:0;font-size:18px;font-weight:500}
+#sheet p{margin:2px 0 0;color:var(--soft);font-size:14px}
+#sheet .x{font-size:28px;line-height:1;width:40px;height:40px}
+#sheet .views{display:flex;gap:6px;padding:0 20px 18px}
+#sheet .views button{padding:8px 14px;border:1px solid var(--ink);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+#sheet .views button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#sheet img.tall{max-height:78vh;width:auto;margin:0 auto}
+
+/* perks + footer */
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:28px var(--m);background:var(--blush)}
+.perk{display:flex;gap:14px;align-items:center}
+.perk svg{width:36px;height:36px;fill:none;stroke:var(--ink);stroke-width:1.4;flex:none}
+.perk strong{display:block;font-weight:600}
+footer{background:var(--blush-lt);padding:44px var(--m) 24px}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;gap:28px}
+.fcols h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px;font-weight:600}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fcols a:hover{opacity:.7}
+.news p{margin:0 0 14px}
+.news form{display:flex}
+.news input{flex:1;min-width:0;border:1px solid var(--ink);background:#fff;padding:12px 14px}
+.news button{background:var(--ink);color:#fff;padding:0 22px;text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.news .ok{margin-top:10px;font-weight:500}
+.legal{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+
+@media (max-width:1000px){
+  .grid{--cols:3} .fcols{grid-template-columns:repeat(2,1fr)} .news{grid-column:1/-1}
+  .left a:nth-child(n+3){display:none}
+}
+@media (max-width:640px){
+  .grid{--cols:2!important;gap:24px 4px}
+  .feature{grid-column:1/-1;aspect-ratio:4/5}
+  .view{display:none}
+  .left a{display:none}
+  .logo{font-size:20px}
+  .perks{grid-template-columns:1fr}
+  .fcols{grid-template-columns:1fr 1fr}
+  .add{display:none}
+  .right a[aria-label="Wishlist"],.right a[aria-label="Account"]{display:none}
+  .right{gap:16px}
+  .name{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.4 5c2.1 0 3.4 1.2 4.1 2.4.2.3.8.3 1 0C12.2 6.2 13.5 5 15.6 5 19 5 20.7 8.4 19.2 11.4 17 15.6 12 20 12 20z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="bar">
+    <nav class="left" aria-label="Main">
+      <a href="#trending">Shop</a><a href="#trending">New In</a><a href="#trending">Bags</a>
+    </nav>
+    <a class="logo" href="#top" aria-label="Velune home">VELUNE</a>
+    <div class="right">
+      <a href="#trending" aria-label="Search"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <a href="#trending" aria-label="Wishlist"><svg class="ico" viewBox="0 0 24 24"><use href="#i-heart"/></svg></a>
+      <a href="#trending" aria-label="Account"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a href="#trending" class="cart" aria-label="Bag"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">0</b></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="crumbs"><a href="#top">Home</a><span>|</span><a href="#trending">Bags</a><span>|</span><strong>Trending Now</strong></div>
+  <h1>Trending Now: Bags</h1>
+  <p class="intro">The bags everyone is asking for this season: soft buckets, curved crescents, mini vanity cases, easy barrel bags and everyday totes. Tap any bag to see it from every side and inside.</p>
+
+  <div class="tools">
+    <div><label for="sort">Sort by:</label> <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+    <div class="count" id="count"></div>
+    <div class="view" role="group" aria-label="Products per row"><span>View by:</span><button data-cols="3" aria-pressed="false">3</button><button data-cols="4" aria-pressed="true">4</button><button data-cols="6" aria-pressed="false">6</button></div>
+  </div>
+
+  <section class="grid" id="trending" aria-label="Trending bags"></section>
+</main>
+
+<section class="perks" aria-label="Shopping with Velune">
+  <div class="perk"><svg viewBox="0 0 36 36"><path d="M3 10h18v14H3zM21 15h7l5 5v4h-12"/><circle cx="9" cy="26" r="3"/><circle cx="27" cy="26" r="3"/></svg><div><strong>Free Standard Delivery</strong>On all orders over £50</div></div>
+  <div class="perk"><svg viewBox="0 0 36 36"><path d="M8 14h18a6 6 0 0 1 0 12H14"/><path d="M13 9 8 14l5 5"/></svg><div><strong>Free Returns</strong>Within 30 days of delivery</div></div>
+  <div class="perk"><svg viewBox="0 0 36 36"><rect x="4" y="9" width="28" height="18"/><path d="M4 15h28"/></svg><div><strong>Velune Members</strong>Early access to new colours</div></div>
+</section>
+
+<footer>
+  <div class="fcols">
+    <div><h3>Need help?</h3><ul><li><a href="#top">Order status</a></li><li><a href="#top">FAQ</a></li><li><a href="mailto:hello@velune.example">Contact us</a></li></ul></div>
+    <div><h3>About us</h3><ul><li><a href="#top">Our story</a></li><li><a href="#top">Careers</a></li></ul></div>
+    <div><h3>Shopping with us</h3><ul><li><a href="#top">Delivery</a></li><li><a href="#top">Returns</a></li><li><a href="#top">Bag care</a></li></ul></div>
+    <div><h3>Legal</h3><ul><li><a href="#top">Terms of use</a></li><li><a href="#top">Privacy policy</a></li><li><a href="#top">Cookies</a></li></ul></div>
+    <div class="news"><h3>Be the first to know</h3><p>Hear about new bags and colours first.</p>
+      <form id="news"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Subscribe</button></form>
+      <p class="ok" id="ok" hidden>Thank you, you're on the list.</p></div>
+  </div>
+  <div class="legal"><span>© 2026 Velune. All rights reserved.</span><span>United Kingdom · £ GBP</span></div>
+</footer>
+
+<dialog id="sheet" aria-label="Bag views"><img alt=""><div class="bar2"><div><h2></h2><p></p></div><button class="x" aria-label="Close">×</button></div><div class="views" role="group" aria-label="View"><button data-v="sheet">All sides</button><button data-v="inside">Inside</button></div></dialog>
+
+<script>
+(function(){
+  var P=[
+    {id:'01-channel-bucket',name:'Velune Channel Bucket Bag',price:65,tag:'Trending now',col:'Blush',dot:'#d99a98',about:'Channel-quilted velvet, drawstring top, gold ring pull'},
+    {id:'05-luna-rope',name:'Luna Rope Crescent Bag',price:59,tag:'New',col:'Noir',dot:'#141114',about:'Crinkled patent, twisted rope handle, gold end caps'},
+    {id:'07-mira-pebble',name:'Mira Pebble Vanity Bag',price:49,tag:'New',col:'Blush',dot:'#f0d6cf',about:'Pebbled leather case, gold zip all round'},
+    {id:'03-cosy-bucket',name:'Velune Cosy Bucket Bag',price:65,tag:'Trending now',col:'Dusty Rose',dot:'#c98583',about:'Faux suede with a faux-shearling rim and wooden toggle'},
+    {id:'06-luna-ruched',name:'Luna Ruched Crescent Bag',price:59,tag:'New',col:'Wine',dot:'#5c1626',about:'Ruched satin with a knotted handle'},
+    {id:'10-sol-barrel',name:'Sol Nylon Barrel Bag',price:55,tag:'Trending now',col:'Sand',dot:'#d9c7a9',about:'Recycled nylon, one wide leather strap'},
+    {id:'09-mira-cord',name:'Mira Cord Vanity Bag',price:49,tag:'New',col:'Dusty Pink',dot:'#c97a76',about:'Wide-wale corduroy, tortoiseshell handle'},
+    {id:'13-teddy-tote',name:'Velune Teddy Tote Bag',price:75,tag:'Trending now',col:'Cream',dot:'#efe6d6',about:'Teddy bouclé with rolled leather handles'},
+    {id:'02-pleat-bucket',name:'Velune Pleat Bucket Bag',price:65,tag:'New',col:'Champagne',dot:'#ecd3c6',about:'Knife-pleated satin with ribbon bows'},
+    {id:'04-luna-smooth',name:'Luna Smooth Crescent Bag',price:59,tag:'Trending now',col:'Blush',dot:'#d98b86',about:'Smooth leather, puffed edges, gold bar clasp'},
+    {id:'08-mira-mirror',name:'Mira Mirror Vanity Bag',price:55,tag:'New',col:'Wine',dot:'#6a1a2c',about:'Croc-embossed patent case with a mirror inside'},
+    {id:'14-knit-cuff-tote',name:'Velune Knit-Cuff Tote Bag',price:75,tag:'New',col:'Camel',dot:'#a8774c',about:'Faux suede with a chunky knit cuff'},
+    {id:'11-sol-puffer',name:'Sol Puffer Bag',price:55,tag:'New',col:'Olive',dot:'#6f7a55',about:'Quilted puffer nylon with a braided rope strap'},
+    {id:'12-sol-canvas',name:'Sol Canvas Barrel Bag',price:59,tag:'Trending now',col:'Noir',dot:'#2a2a2c',about:'Washed canvas, leather ends, striped strap'},
+    {id:'15-felt-tote',name:'Velune Felt Tote Bag',price:69,tag:'New',col:'Blush',dot:'#d99a9c',about:'Felted wool, blanket stitch, shearling pocket'},
+    {id:'16-utility-tote',name:'Velune Utility Tote Bag',price:79,tag:'Trending now',col:'Noir',dot:'#141114',about:'Structured leather with two zip pockets'},
+    {id:'17-slouch-tote',name:'Velune Slouch Tote Bag',price:79,tag:'New',col:'Coffee',dot:'#5a3a2a',about:'Crushed leather with a wide flap pocket'},
+    {id:'18-cargo-tote',name:'Velune Cargo Tote Bag',price:75,tag:'Trending now',col:'Sand',dot:'#e3d6bd',about:'Heavy canvas, three bellow pockets, leather trims'}
+  ];
+  var grid=document.getElementById('trending'), cart=0, dlg=document.getElementById('sheet');
+  var byId={};P.forEach(function(p){if(!p.feature)byId[p.id]=p});
+  function fmt(n){return '£'+n.toFixed(2)}
+  var cur=null,ALT={sheet:' shown from the front, side, back, inside and up close',inside:' opened to show the lining'};
+  function show(v){var im=dlg.querySelector('img');im.src='images/bags/'+cur.id+(v==='sheet'?'-sheet':'-'+v)+'.jpg';im.alt=cur.name+ALT[v];im.className=v==='sheet'?'':'tall';
+    dlg.querySelectorAll('.views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')})}
+  function openSheet(p,v){cur=p;show(v||'sheet');
+    dlg.querySelector('h2').textContent=p.name+' - '+p.col;dlg.querySelector('p').textContent=p.about+' · '+fmt(p.price);dlg.showModal()}
+  dlg.querySelectorAll('.views button').forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+  dlg.querySelector('.x').onclick=function(){dlg.close()};
+  dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
+  function card(p){
+    if(p.feature){
+      var q=byId[p.id],f=document.createElement('article');f.className='feature'+(p.alt?' alt':'');
+      f.innerHTML='<img src="images/bags/'+p.id+'-sheet.jpg" alt="'+q.name+' from every side" loading="lazy"><div class="txt"><h2>'+p.title+'</h2><button type="button">See every side</button></div>';
+      f.querySelector('button').onclick=function(){openSheet(q)};return f;
+    }
+    var a=document.createElement('article');a.className='card';a.dataset.price=p.price;
+    a.innerHTML='<div class="tile"><img src="images/bags/'+p.id+'.jpg" alt="'+p.name+' in '+p.col+'" loading="lazy">'+
+      '<button class="open" aria-label="See every side of the '+p.name+'"></button>'+
+      '<button class="heart" aria-pressed="false" aria-label="Add to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>'+
+      '<button class="add">Add to bag</button></div>'+
+      '<div class="sw"><button aria-pressed="true" aria-label="'+p.col+'" style="background:'+p.dot+'"></button><span>'+p.col+'</span></div>'+
+      '<span class="tag">'+p.tag+'</span><h3 class="name">'+p.name+'</h3>'+
+      '<div class="price">'+fmt(p.price)+'</div>';
+    a.querySelector('.open').onclick=function(){openSheet(p)};
+    a.querySelector('.heart').onclick=function(){this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')==='true'?'false':'true')};
+    a.querySelector('.add').onclick=function(){cart++;document.getElementById('cartN').textContent=cart;this.textContent='Added';var b=this;setTimeout(function(){b.textContent='Add to bag'},1200)};
+    return a;
+  }
+  var items=P.map(card);items.forEach(function(e){grid.appendChild(e)});
+  document.getElementById('count').textContent='Showing '+P.filter(function(p){return !p.feature}).length+' item(s)';
+  document.getElementById('sort').onchange=function(){
+    var v=this.value;
+    if(v==='featured'){items.forEach(function(e){e.hidden=false;grid.appendChild(e)});return}
+    items.forEach(function(e){if(e.classList.contains('feature'))e.hidden=true});
+    items.filter(function(e){return e.classList.contains('card')})
+      .sort(function(x,y){return v==='low'?x.dataset.price-y.dataset.price:y.dataset.price-x.dataset.price})
+      .forEach(function(e){grid.appendChild(e)});
+  };
+  document.querySelectorAll('.view button').forEach(function(b){b.onclick=function(){
+    grid.style.setProperty('--cols',b.dataset.cols);
+    document.querySelectorAll('.view button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  }});
+  document.getElementById('news').onsubmit=function(e){e.preventDefault();this.hidden=true;document.getElementById('ok').hidden=false};
+})();
+</script>
+</body>
+</html>
