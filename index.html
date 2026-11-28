@@ -214,6 +214,7 @@ footer{background:var(--blush-lt);padding:44px var(--m) 24px}
     {id:'17-slouch-tote',name:'Velune Slouch Tote Bag',price:79,tag:'New',col:'Coffee',dot:'#5a3a2a',about:'Crushed leather with a wide flap pocket'},
     {id:'18-cargo-tote',name:'Velune Cargo Tote Bag',price:75,tag:'Trending now',col:'Sand',dot:'#e3d6bd',about:'Heavy canvas, three bellow pockets, leather trims'}
   ];
+  var WHITE={'01-channel-bucket':['w1','w2','w3','w4']};
   var N={'04-luna-smooth':7,'03-cosy-bucket':6,'14-knit-cuff-tote':7,'13-teddy-tote':7,'06-luna-ruched':7,'15-felt-tote':7,'10-sol-barrel':6,'01-channel-bucket':6,'02-pleat-bucket':6,'07-mira-pebble':6,'09-mira-cord':6,'16-utility-tote':6,'11-sol-puffer':7,'05-luna-rope':6,'12-sol-canvas':6,'18-cargo-tote':7,'08-mira-mirror':6,'17-slouch-tote':6};
   var grid=document.getElementById('trending'), cart=0, dlg=document.getElementById('sheet');
   var byId={};P.forEach(function(p){if(!p.feature)byId[p.id]=p});
@@ -225,7 +226,7 @@ footer{background:var(--blush-lt);padding:44px var(--m) 24px}
   dlg.querySelector('.prev').onclick=function(){go(-1)};
   dlg.querySelector('.next').onclick=function(){go(1)};
   function openSheet(p){
-    var pics=[p.id];for(var k=1;k<=(N[p.id]||0);k++)pics.push(p.id+'-a'+k);pics.push(p.id+'-inside',p.id+'-worn');
+    var pics;if(WHITE[p.id]){pics=WHITE[p.id].map(function(w){return p.id+'-'+w});pics.push(p.id+'-worn')}else{pics=[p.id];for(var k=1;k<=(N[p.id]||0);k++)pics.push(p.id+'-a'+k);pics.push(p.id+'-inside',p.id+'-worn')}
     track.innerHTML=pics.map(function(n){return '<img src="images/bags/'+n+'.jpg" alt="'+p.name+'" loading="lazy">'}).join('');
     dots.innerHTML=pics.map(function(){return '<i></i>'}).join('');
     dlg.querySelector('h2').textContent=p.name;dlg.querySelector('.pr').textContent=fmt(p.price);
@@ -234,7 +235,7 @@ footer{background:var(--blush-lt);padding:44px var(--m) 24px}
   dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
   function card(p){
     var a=document.createElement('article');a.className='card';a.dataset.price=p.price;
-    a.innerHTML='<div class="tile"><img src="images/bags/'+p.id+'.jpg" alt="'+p.name+' in '+p.col+'" loading="lazy">'+
+    a.innerHTML='<div class="tile"><img src="images/bags/'+p.id+(WHITE[p.id]?'-w1':'')+'.jpg" alt="'+p.name+' in '+p.col+'" loading="lazy">'+
       '<button class="open" aria-label="See photos of the '+p.name+'"></button>'+
       '<button class="heart" aria-pressed="false" aria-label="Add to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>'+
       '<button class="add">Add to bag</button></div>'+
