@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trending Now: Bags | VELUNE</title>
-<meta name="description" content="Velune's most-wanted bags: the Velune Bucket, the Luna Crescent, the Mira Vanity and the Sol Shoulder Bag.">
+<title>Trending Bags | VELUNE</title>
+<meta name="description" content="Trending bags from Velune.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,18 +38,12 @@ header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
 .cart b{position:absolute;top:-6px;right:-9px;background:var(--blush);color:var(--ink);font-size:11px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;font-weight:600}
 
 /* page head */
-.crumbs{padding:14px var(--m) 0;font-size:14px;color:var(--soft)}
-.crumbs a:hover{color:var(--ink)}
-.crumbs span{margin:0 8px}
-.crumbs strong{color:var(--ink);font-weight:500}
-h1{font-size:clamp(28px,2.6vw,36px);font-weight:500;margin:14px var(--m) 6px;line-height:1.15}
-.intro{margin:0 var(--m) 18px;color:var(--soft);max-width:80ch}
+h1{font-size:clamp(28px,2.6vw,36px);font-weight:500;margin:28px var(--m) 20px;line-height:1.15}
 
 /* toolbar */
 .tools{position:sticky;top:58px;z-index:10;background:var(--page);border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--m);font-size:14px}
 .tools label{color:var(--soft);text-transform:uppercase;letter-spacing:.04em;font-size:13px}
 .tools select{border:0;background:transparent;font-weight:500;padding:4px 2px;cursor:pointer}
-.count{color:var(--soft);font-style:italic}
 .view{display:flex;gap:14px;align-items:center}
 .view span{color:var(--soft);text-transform:uppercase;letter-spacing:.04em;font-size:13px}
 .view button{color:var(--soft)} .view button[aria-pressed="true"]{color:var(--ink);font-weight:600}
@@ -89,18 +83,22 @@ h1{font-size:clamp(28px,2.6vw,36px);font-weight:500;margin:14px var(--m) 6px;lin
 .feature .txt{z-index:2}
 .feature button{color:#fff;font-size:15px;border-bottom:1px solid #fff;padding-bottom:1px}
 .sw span{font-size:13px;color:var(--soft);margin-left:4px;align-self:center}
-/* sheet viewer */
-#sheet{border:0;padding:0;max-width:min(1200px,94vw);width:100%;background:var(--page)}
+/* bag photos: swipe */
+#sheet{border:0;padding:0;width:min(560px,94vw);max-height:94vh;background:var(--page)}
 #sheet::backdrop{background:rgba(20,17,20,.7)}
-#sheet img{display:block;width:100%;height:auto;background:var(--blush)}
-#sheet .bar2{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px}
-#sheet h2{margin:0;font-size:18px;font-weight:500}
-#sheet p{margin:2px 0 0;color:var(--soft);font-size:14px}
-#sheet .x{font-size:28px;line-height:1;width:40px;height:40px}
-#sheet .views{display:flex;gap:6px;padding:0 20px 18px}
-#sheet .views button{padding:8px 14px;border:1px solid var(--ink);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-#sheet .views button[aria-pressed="true"]{background:var(--ink);color:#fff}
-#sheet img.tall{max-height:78vh;width:auto;margin:0 auto}
+#sheet .gal{position:relative}
+#sheet .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#sheet .slides::-webkit-scrollbar{display:none}
+#sheet .slides img{flex:0 0 100%;width:100%;aspect-ratio:3/4;max-height:76vh;object-fit:cover;scroll-snap-align:center;background:var(--blush)}
+#sheet .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(251,243,242,.85);font-size:26px;line-height:1}
+#sheet .prev{left:10px} #sheet .next{right:10px}
+@media (hover:none){#sheet .nav{display:none}}
+#sheet .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:rgba(251,243,242,.85);font-size:26px;line-height:1}
+#sheet .dots{display:flex;justify-content:center;gap:8px;padding:12px 0 0}
+#sheet .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+#sheet .dots i.on{background:var(--ink)}
+#sheet .bar2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 20px 18px}
+#sheet h2{margin:0;font-size:17px;font-weight:500}
 
 /* perks + footer */
 .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:28px var(--m);background:var(--blush)}
@@ -163,13 +161,10 @@ footer{background:var(--blush-lt);padding:44px var(--m) 24px}
 </header>
 
 <main id="top">
-  <div class="crumbs"><a href="#top">Home</a><span>|</span><a href="#trending">Bags</a><span>|</span><strong>Trending Now</strong></div>
-  <h1>Trending Now: Bags</h1>
-  <p class="intro">The bags everyone is asking for this season: soft buckets, curved crescents, mini vanity cases, easy barrel bags and everyday totes. Tap any bag to see it from every side and inside.</p>
+  <h1>Trending Bags</h1>
 
   <div class="tools">
     <div><label for="sort">Sort by:</label> <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-    <div class="count" id="count"></div>
     <div class="view" role="group" aria-label="Products per row"><span>View by:</span><button data-cols="3" aria-pressed="false">3</button><button data-cols="4" aria-pressed="true">4</button><button data-cols="6" aria-pressed="false">6</button></div>
   </div>
 
@@ -195,7 +190,7 @@ footer{background:var(--blush-lt);padding:44px var(--m) 24px}
   <div class="legal"><span>© 2026 Velune. All rights reserved.</span><span>United Kingdom · £ GBP</span></div>
 </footer>
 
-<dialog id="sheet" aria-label="Bag views"><img alt=""><div class="bar2"><div><h2></h2><p></p></div><button class="x" aria-label="Close">×</button></div><div class="views" role="group" aria-label="View"><button data-v="sheet">All sides</button><button data-v="inside">Inside</button></div></dialog>
+<dialog id="sheet" aria-label="Bag photos"><div class="gal"><div class="slides"></div><button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><button class="x" aria-label="Close">×</button></div><div class="dots"></div><div class="bar2"><h2></h2><span class="pr"></span></div></dialog>
 
 <script>
 (function(){
@@ -222,23 +217,24 @@ footer{background:var(--blush-lt);padding:44px var(--m) 24px}
   var grid=document.getElementById('trending'), cart=0, dlg=document.getElementById('sheet');
   var byId={};P.forEach(function(p){if(!p.feature)byId[p.id]=p});
   function fmt(n){return '£'+n.toFixed(2)}
-  var cur=null,ALT={sheet:' shown from the front, side, back, inside and up close',inside:' opened to show the lining'};
-  function show(v){var im=dlg.querySelector('img');im.src='images/bags/'+cur.id+(v==='sheet'?'-sheet':'-'+v)+'.jpg';im.alt=cur.name+ALT[v];im.className=v==='sheet'?'':'tall';
-    dlg.querySelectorAll('.views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')})}
-  function openSheet(p,v){cur=p;show(v||'sheet');
-    dlg.querySelector('h2').textContent=p.name+' - '+p.col;dlg.querySelector('p').textContent=p.about+' · '+fmt(p.price);dlg.showModal()}
-  dlg.querySelectorAll('.views button').forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+  var track=dlg.querySelector('.slides'),dots=dlg.querySelector('.dots');
+  function go(d){track.scrollBy({left:d*track.clientWidth,behavior:'smooth'})}
+  function mark(){var i=Math.round(track.scrollLeft/track.clientWidth);dots.querySelectorAll('i').forEach(function(d,k){d.className=k===i?'on':''})}
+  track.addEventListener('scroll',mark,{passive:true});
+  dlg.querySelector('.prev').onclick=function(){go(-1)};
+  dlg.querySelector('.next').onclick=function(){go(1)};
+  function openSheet(p){
+    var pics=[p.id,p.id+'-inside'];
+    track.innerHTML=pics.map(function(n){return '<img src="images/bags/'+n+'.jpg" alt="'+p.name+'">'}).join('');
+    dots.innerHTML=pics.map(function(){return '<i></i>'}).join('');
+    dlg.querySelector('h2').textContent=p.name;dlg.querySelector('.pr').textContent=fmt(p.price);
+    dlg.showModal();track.scrollLeft=0;mark()}
   dlg.querySelector('.x').onclick=function(){dlg.close()};
   dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
   function card(p){
-    if(p.feature){
-      var q=byId[p.id],f=document.createElement('article');f.className='feature'+(p.alt?' alt':'');
-      f.innerHTML='<img src="images/bags/'+p.id+'-sheet.jpg" alt="'+q.name+' from every side" loading="lazy"><div class="txt"><h2>'+p.title+'</h2><button type="button">See every side</button></div>';
-      f.querySelector('button').onclick=function(){openSheet(q)};return f;
-    }
     var a=document.createElement('article');a.className='card';a.dataset.price=p.price;
     a.innerHTML='<div class="tile"><img src="images/bags/'+p.id+'.jpg" alt="'+p.name+' in '+p.col+'" loading="lazy">'+
-      '<button class="open" aria-label="See every side of the '+p.name+'"></button>'+
+      '<button class="open" aria-label="See photos of the '+p.name+'"></button>'+
       '<button class="heart" aria-pressed="false" aria-label="Add to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>'+
       '<button class="add">Add to bag</button></div>'+
       '<div class="sw"><button aria-pressed="true" aria-label="'+p.col+'" style="background:'+p.dot+'"></button><span>'+p.col+'</span></div>'+
@@ -250,7 +246,6 @@ footer{background:var(--blush-lt);padding:44px var(--m) 24px}
     return a;
   }
   var items=P.map(card);items.forEach(function(e){grid.appendChild(e)});
-  document.getElementById('count').textContent='Showing '+P.filter(function(p){return !p.feature}).length+' item(s)';
   document.getElementById('sort').onchange=function(){
     var v=this.value;
     if(v==='featured'){items.forEach(function(e){e.hidden=false;grid.appendChild(e)});return}
